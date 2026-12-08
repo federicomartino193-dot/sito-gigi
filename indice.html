@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Costruzioni P.A. | Architettura, Edilizia & Ristrutturazioni</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-black: #070709;
+            --bg-surface: #0e0e12;
+            --bg-card: rgba(18, 18, 24, 0.85);
+            --bg-card-hover: rgba(26, 26, 35, 0.98);
+            --orange: #ff6a00;
+            --orange-bright: #ff8c38;
+            --orange-dark: #c94a00;
+            --orange-glow: rgba(255, 106, 0, 0.35);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: rgba(255, 255, 255, 0.08);
+            --border-orange: rgba(255, 106, 0, 0.45);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--bg-black);
+            color: var(--text-main);
+            line-height: 1.65;
+            overflow-x: hidden;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        h1, h2, h3, h4, .logo {
+            font-family: 'Syne', sans-serif;
+        }
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0;
+            background: linear-gradient(90deg, var(--orange), var(--orange-bright));
+            box-shadow: 0 0 12px var(--orange);
+            z-index: 1200;
+            transition: width 0.1s linear;
+        }
+
+        header {
+            background: rgba(7, 7, 9, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+            padding: 1.05rem 6%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--text-main);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--orange);
+            border-radius: 50%;
+            box-shadow: 0 0 12px var(--orange);
+        }
+
+        .logo span {
+            color: var(--orange);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: color 0.25s;
+        }
+
+        nav a:hover {
+            color: var(--orange-bright);
+        }
+
+        .btn-nav {
+            background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+            color: #fff !important;
+            padding: 0.65rem 1.35rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 18px var(--orange-glow);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            background: none;
+            border: none;
+            color: var(--text-main);
+            cursor: pointer;
+        }
+
+        .hero {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 7.5rem 6% 4.5rem;
+            background:
+                radial-gradient(circle at 75% 25%, rgba(255, 106, 0, 0.22), transparent 42%),
+                linear-gradient(105deg, rgba(7, 7, 9, 0.96) 38%, rgba(7, 7, 9, 0.62)),
+                url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1920&q=85') center/cover no-repeat;
+        }
+
+        .hero-content {
+            max-width: 780px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 106, 0, 0.12);
+            border: 1px solid var(--border-orange);
+            color: var(--orange-bright);
+            padding: 0.45rem 1.05rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5.2vw, 4.3rem);
+            line-height: 1.06;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1.5px;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(90deg, var(--orange), #ffb36b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 2.3rem;
+            max-width: 620px;
+        }
+
+        .hero-btns,
+        .detail-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn,
+        .btn-call,
+        .btn-ghost,
+        .btn-wa {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            padding: 0.98rem 1.9rem;
+            border-radius: 10px;
+            font-weight: 700;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 6px 24px var(--orange-glow);
+        }
+
+        .btn-call {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1.5px solid var(--orange);
+            color: #fff;
+        }
+
+        .btn-ghost {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+
+        .btn-wa {
+            background: linear-gradient(135deg, #22c55e, #15803d);
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(34, 197, 94, 0.32);
+        }
+
+        .btn:hover,
+        .btn-call:hover,
+        .btn-ghost:hover,
+        .btn-wa:hover {
+            transform: translateY(-3px);
+        }
+
+        section {
+            padding: 6.5rem 6%;
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        section.visible,
+        .hero {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+        }
+
+        .section-tag {
+            color: var(--orange-bright);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 3.8vw, 3rem);
+            margin: 0.5rem 0 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+        }
+
+        .about-grid,
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.05fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-img-wrap {
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid var(--border-orange);
+        }
+
+        .about-img-wrap img {
+            width: 100%;
+            height: 460px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .about-text h2 {
+            font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+            margin: 0.8rem 0 1.2rem;
+        }
+
+        .about-text p,
+        .service-card p,
+        .project-info p,
+        .detail-description p,
+        .contact-info > p {
+            color: var(--text-muted);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 1.3rem;
+            border-radius: 14px;
+            text-align: center;
+        }
+
+        .stat-box h3 {
+            font-size: 2rem;
+            color: var(--orange-bright);
+        }
+
+        .services-grid,
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .service-card,
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .service-card {
+            padding: 2.3rem 2rem;
+        }
+
+        .service-card:hover,
+        .project-card:hover {
+            transform: translateY(-7px);
+            border-color: var(--border-orange);
+        }
+
+        .service-icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(255, 106, 0, 0.14);
+            border: 1px solid rgba(255, 106, 0, 0.3);
+            color: var(--orange-bright);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 2.8rem;
+        }
+
+        .filter-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 0.65rem 1.35rem;
+            border-radius: 999px;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+            color: #fff;
+            border-color: transparent;
+        }
+
+        .project-card {
+            cursor: pointer;
+        }
+
+        .project-card.hidden {
+            display: none;
+        }
+
+        .project-img-box {
+            position: relative;
+            height: 245px;
+        }
+
+        .project-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: rgba(7, 7, 9, 0.85);
+            color: var(--orange-bright);
+            border: 1px solid var(--border-orange);
+            padding: 0.35rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .project-info {
+            padding: 1.6rem;
+        }
+
+        .view-project-link {
+            color: var(--orange-bright);
+            font-weight: 700;
+        }
+
+        #project-detail-page {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: var(--bg-black);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 2rem 6% 5rem;
+        }
+
+        .detail-container {
+            max-width: 1120px;
+            margin: auto;
+        }
+
+        .detail-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .detail-topbar-right {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .btn-back {
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 0.75rem 1.4rem;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .detail-header span {
+            color: var(--orange-bright);
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .detail-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.2rem;
+            background: var(--bg-card);
+            padding: 1.3rem 1.8rem;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            margin: 1.4rem 0 2.2rem;
+        }
+
+        .detail-meta strong {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .detail-main-img {
+            width: 100%;
+            max-height: 550px;
+            object-fit: cover;
+            border-radius: 18px;
+            border: 1px solid var(--border-orange);
+            margin-bottom: 1.3rem;
+        }
+
+        .detail-gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 2.4rem;
+        }
+
+        .detail-gallery-grid img {
+            width: 100%;
+            height: 205px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            cursor: pointer;
+        }
+
+        .detail-description {
+            background: var(--bg-card);
+            padding: 2.4rem;
+            border-radius: 18px;
+            border: 1px solid var(--border);
+            margin-bottom: 2rem;
+        }
+
+        .contact-wrapper {
+            grid-template-columns: 1fr 1.35fr;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 3.5rem;
+            border-radius: 22px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .info-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 106, 0, 0.14);
+            border: 1px solid rgba(255, 106, 0, 0.3);
+            color: var(--orange-bright);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .info-row strong,
+        .info-row span,
+        .info-row a {
+            display: block;
+        }
+
+        .info-row a,
+        .info-row span {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(7, 7, 9, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text-main);
+            font-family: inherit;
+        }
+
+        #form-status {
+            display: none;
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        #form-status.success,
+        #form-status.error {
+            display: block;
+        }
+
+        #form-status.success {
+            background: rgba(34, 197, 94, 0.14);
+            color: #4ade80;
+        }
+
+        #form-status.error {
+            background: rgba(239, 68, 68, 0.14);
+            color: #f87171;
+        }
+
+        .float-actions {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 999;
+        }
+
+        .float-btn {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.55rem;
+        }
+
+        .float-call {
+            background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+        }
+
+        .float-wa {
+            background: linear-gradient(135deg, #22c55e, #15803d);
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            background: var(--bg-surface);
+            padding: 2.5rem 6%;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        footer strong {
+            color: var(--orange-bright);
+        }
+
+        @media (max-width: 900px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--bg-surface);
+                padding: 1.5rem 6%;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .about-grid,
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-wrapper {
+                padding: 2rem 1.4rem;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-btns .btn,
+            .hero-btns .btn-call,
+            .hero-btns .btn-ghost {
+                width: 100%;
+            }
+
+            .detail-topbar {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <header>
+        <a href="#" class="logo"><span class="logo-dot"></span>COSTRUZIONI <span>P.A.</span></a>
+        <button class="menu-toggle" type="button" aria-label="Menu" onclick="document.getElementById('nav-links').classList.toggle('active')">☰</button>
+        <nav>
+            <ul id="nav-links">
+                <li><a href="#home" onclick="closeMenu()">Home</a></li>
+                <li><a href="#chi-siamo" onclick="closeMenu()">Chi Siamo</a></li>
+                <li><a href="#servizi" onclick="closeMenu()">Servizi</a></li>
+                <li><a href="#lavori" onclick="closeMenu()">I Nostri Lavori</a></li>
+                <li><a href="tel:+393270580856" onclick="closeMenu()">📞 327 058 0856</a></li>
+                <li><a href="#contatti" class="btn-nav" onclick="closeMenu()">Preventivo</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">⚡ Edilizia Contemporanea &amp; Ristrutturazioni</div>
+            <h1>Costruiamo con forza, progettiamo con <span class="highlight">precisione.</span></h1>
+            <p>Dalle nuove costruzioni alle ristrutturazioni complete chiavi in mano. Qualità strutturale, estetica moderna e assistenza diretta con un unico referente.</p>
+            <div class="hero-btns">
+                <a href="tel:+393270580856" class="btn-call">📞 Chiama Ora · 327 058 0856</a>
+                <a href="#lavori" class="btn">Esplora i Lavori →</a>
+                <a href="#contatti" class="btn-ghost">Richiedi Preventivo</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="chi-siamo">
+        <div class="about-grid">
+            <div class="about-img-wrap">
+                <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1000&q=85" alt="Cantiere Costruzioni P.A.">
+            </div>
+            <div class="about-text">
+                <span class="section-tag">Chi Siamo</span>
+                <h2>Solidità tecnica ed estetica senza compromessi</h2>
+                <p><strong>Costruzioni P.A.</strong> accompagna privati, studi tecnici e aziende in ogni fase del cantiere: dalla progettazione esecutiva alle opere strutturali fino alle finiture più curate.</p>
+                <p>Lavoriamo con materiali certificati, squadre qualificate e tempi chiari, trasformando ogni spazio in un ambiente sicuro, efficiente e moderno.</p>
+                <div class="stats">
+                    <div class="stat-box"><h3>+15</h3><p>Anni di Esperienza</p></div>
+                    <div class="stat-box"><h3>+200</h3><p>Lavori Realizzati</p></div>
+                    <div class="stat-box"><h3>100%</h3><p>Chiavi in Mano</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servizi">
+        <div class="section-header">
+            <span class="section-tag">Competenze</span>
+            <h2>I Nostri Servizi</h2>
+            <p>Soluzioni edili complete progettate per durare nel tempo e valorizzare ogni immobile.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card"><div class="service-icon">🏗️</div><h3>Nuove Costruzioni</h3><p>Edifici residenziali, ville moderne e strutture commerciali dalle fondamenta con criteri antisismici.</p></div>
+            <div class="service-card"><div class="service-icon">🏠</div><h3>Ristrutturazioni Chiavi in Mano</h3><p>Rinnovamento totale di appartamenti e locali con gestione completa di impianti, massetti e finiture.</p></div>
+            <div class="service-card"><div class="service-icon">🧱</div><h3>Facciate e Cappotto Termico</h3><p>Riqualificazione dei prospetti, isolamento termico e finiture ad alta resistenza atmosferica.</p></div>
+            <div class="service-card"><div class="service-icon">📐</div><h3>Cartongesso e Design Interni</h3><p>Controsoffitti con tagli luce LED, pareti divisorie e soluzioni d'interni su misura.</p></div>
+        </div>
+    </section>
+
+    <section id="lavori">
+        <div class="section-header">
+            <span class="section-tag">Portfolio</span>
+            <h2>I Nostri Lavori</h2>
+            <p>Filtra per categoria o clicca su una realizzazione per aprire la pagina dedicata.</p>
+        </div>
+
+        <div class="filter-bar">
+            <button class="filter-btn active" type="button" onclick="filterProjects('all', this)">Tutti</button>
+            <button class="filter-btn" type="button" onclick="filterProjects('nuove', this)">Nuove Costruzioni</button>
+            <button class="filter-btn" type="button" onclick="filterProjects('ristrutturazioni', this)">Ristrutturazioni</button>
+            <button class="filter-btn" type="button" onclick="filterProjects('facciate', this)">Facciate &amp; Cappotto</button>
+            <button class="filter-btn" type="button" onclick="filterProjects('commerciale', this)">Commerciale</button>
+        </div>
+
+        <div class="projects-grid">
+            <div class="project-card" data-category="nuove" onclick="openProject(0)">
+                <div class="project-img-box"><span class="project-badge">Nuova Costruzione</span><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=950&q=85" alt="Villa Moderna"></div>
+                <div class="project-info"><h3>Villa Unifamiliare Moderna</h3><p>Architettura contemporanea ad alta efficienza energetica.</p><span class="view-project-link">Apri pagina lavoro →</span></div>
+            </div>
+
+            <div class="project-card" data-category="ristrutturazioni" onclick="openProject(1)">
+                <div class="project-img-box"><span class="project-badge">Ristrutturazione</span><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=950&q=85" alt="Ristrutturazione Attico"></div>
+                <div class="project-info"><h3>Ristrutturazione Attico Open Space</h3><p>Nuova distribuzione degli spazi e gres di grande formato.</p><span class="view-project-link">Apri pagina lavoro →</span></div>
+            </div>
+
+            <div class="project-card" data-category="facciate" onclick="openProject(2)">
+                <div class="project-img-box"><span class="project-badge">Facciate &amp; Cappotto</span><img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=950&q=85" alt="Riqualificazione Facciata"></div>
+                <div class="project-info"><h3>Riqualificazione Facciata e Cappotto</h3><p>Isolamento termico certificato e finiture durature.</p><span class="view-project-link">Apri pagina lavoro →</span></div>
+            </div>
+
+            <div class="project-card" data-category="commerciale" onclick="openProject(3)">
+                <div class="project-img-box"><span class="project-badge">Commerciale</span><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=950&q=85" alt="Spazi Direzionali"></div>
+                <div class="project-info"><h3>Showroom e Uffici Direzionali</h3><p>Spazi moderni con pareti divisorie e impianti completi.</p><span class="view-project-link">Apri pagina lavoro →</span></div>
+            </div>
+        </div>
+    </section>
+
+    <div id="project-detail-page">
+        <div class="detail-container">
+            <div class="detail-topbar">
+                <button class="btn-back" type="button" onclick="closeProject()">← Torna ai Lavori</button>
+                <div class="detail-topbar-right">
+                    <a href="tel:+393270580856" class="btn-call">📞 Chiama Ora</a>
+                    <a id="det-whatsapp-top" href="#" target="_blank" rel="noopener" class="btn-wa">💬 WhatsApp</a>
+                </div>
+            </div>
+            <div class="detail-header">
+                <span id="det-category">Categoria</span>
+                <h1 id="det-title">Titolo Progetto</h1>
+            </div>
+            <div class="detail-meta">
+                <div><strong>Tipologia Intervento</strong><span id="det-type">-</span></div>
+                <div><strong>Formula</strong><span>Chiavi in Mano</span></div>
+                <div><strong>Stato</strong><span style="color:#4ade80">✓ Completato</span></div>
+            </div>
+            <img id="det-main-img" class="detail-main-img" src="" alt="Foto lavoro">
+            <div id="det-gallery" class="detail-gallery-grid"></div>
+            <div class="detail-description">
+                <h3>Dettagli del Cantiere</h3>
+                <p id="det-desc"></p>
+            </div>
+            <div class="detail-actions">
+                <a href="tel:+393270580856" class="btn-call">📞 Chiama Ora · 327 058 0856</a>
+                <a id="det-whatsapp-bottom" href="#" target="_blank" rel="noopener" class="btn-wa">💬 Scrivi su WhatsApp</a>
+                <a href="#contatti" class="btn" onclick="closeProject()">Richiedi Preventivo</a>
+            </div>
+        </div>
+    </div>
+
+    <section id="contatti">
+        <div class="section-header">
+            <span class="section-tag">Contatti Diretti</span>
+            <h2>Richiedi un Preventivo</h2>
+            <p>Chiamaci, scrivici su WhatsApp o compila il modulo.</p>
+        </div>
+
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h3>Parla con Noi</h3>
+                <p>Sopralluoghi e consulenze su misura per il tuo progetto.</p>
+                <div class="info-row"><div class="info-icon">📞</div><div><strong>Telefono / WhatsApp</strong><a href="tel:+393270580856">+39 327 058 0856</a></div></div>
+                <div class="info-row"><div class="info-icon">✉️</div><div><strong>Email</strong><a href="mailto:luigipalopoli007@gmail.com">luigipalopoli007@gmail.com</a></div></div>
+                <div class="info-row"><div class="info-icon">📍</div><div><strong>Sede Operativa</strong><span>Brescia</span></div></div>
+                <div class="info-row"><div class="info-icon">🕒</div><div><strong>Orari</strong><span>Lun - Sab: 08:00 - 18:30</span></div></div>
+            </div>
+
+            <form id="contact-form" class="contact-form" action="https://formspree.io/f/mdezkjna" method="POST">
+                <input type="text" name="nome" placeholder="Nome e Cognome *" required>
+                <input type="email" name="email" placeholder="La tua Email *" required>
+                <input type="tel" name="telefono" placeholder="Numero di Telefono *" required>
+                <textarea name="messaggio" rows="5" placeholder="Descrivi il lavoro..." required></textarea>
+                <button type="submit" id="submit-btn" class="btn">Invia Richiesta</button>
+                <div id="form-status"></div>
+            </form>
+        </div>
+    </section>
+
+    <div class="float-actions">
+        <a href="tel:+393270580856" class="float-btn float-call" title="Chiama Ora">📞</a>
+        <a href="https://wa.me/393270580856?text=Salve%2C%20vorrei%20richiedere%20informazioni%20per%20un%20preventivo." class="float-btn float-wa" target="_blank" rel="noopener" title="WhatsApp">💬</a>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 <strong>COSTRUZIONI P.A.</strong> - Tutti i diritti riservati · Tel: <a href="tel:+393270580856" style="color:inherit;font-weight:700">+39 327 058 0856</a></p>
+    </footer>
+
+    <script>
+        const WHATSAPP_NUMBER = "393270580856";
+
+        const projectsData = [
+            {
+                category: "Nuova Costruzione",
+                title: "Villa Unifamiliare Moderna",
+                type: "Costruzione dalle fondamenta",
+                description: "Realizzazione integrale di una villa unifamiliare su due livelli con struttura in cemento armato antisismico, isolamento termo-acustico ad alte prestazioni, finiture contemporanee e sistemazione degli spazi esterni.",
+                images: [
+                    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85",
+                    "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=85",
+                    "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=85"
+                ]
+            },
+            {
+                category: "Ristrutturazione Completa",
+                title: "Ristrutturazione Attico Open Space",
+                type: "Ristrutturazione interni chiavi in mano",
+                description: "Riqualificazione totale di un appartamento con nuova distribuzione degli ambienti, rifacimento degli impianti, controsoffitti in cartongesso con luce LED e pavimentazioni in gres porcellanato.",
+                images: [
+                    "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85",
+                    "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85",
+                    "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=85"
+                ]
+            },
+            {
+                category: "Facciate & Cappotto",
+                title: "Riqualificazione Facciata e Cappotto",
+                type: "Isolamento termico e prospetti",
+                description: "Ripristino corticale, posa del cappotto termico ad alta densità, rasatura armata e tinteggiatura protettiva traspirante per migliorare comfort interno e risparmio energetico.",
+                images: [
+                    "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=85",
+                    "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1200&q=85",
+                    "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=85"
+                ]
+            },
+            {
+                category: "Edilizia Commerciale",
+                title: "Showroom e Uffici Direzionali",
+                type: "Spazi commerciali e direzionali",
+                description: "Realizzazione di spazi commerciali moderni e funzionali con pareti divisorie, controsoffitti acustici, pavimentazioni resistenti all'usura e impianti completi.",
+                images: [
+                    "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85",
+                    "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1200&q=85",
+                    "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=85"
+                ]
+            }
+        ];
+
+        function filterProjects(category, btn) {
+            document.querySelectorAll(".filter-btn").forEach(function(button) {
+                button.classList.remove("active");
+            });
+            btn.classList.add("active");
+
+            document.querySelectorAll(".project-card").forEach(function(card) {
+                if (category === "all" || card.dataset.category === category) {
+                    card.classList.remove("hidden");
+                } else {
+                    card.classList.add("hidden");
+                }
+            });
+        }
+
+        function openProject(index) {
+            const project = projectsData[index];
+
+            document.getElementById("det-category").textContent = project.category;
+            document.getElementById("det-title").textContent = project.title;
+            document.getElementById("det-type").textContent = project.type;
+            document.getElementById("det-desc").textContent = project.description;
+
+            const message = encodeURIComponent('Salve, vorrei chiedere informazioni e un preventivo per un lavoro simile a: "' + project.title + '".');
+            const whatsappLink = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + message;
+
+            document.getElementById("det-whatsapp-top").href = whatsappLink;
+            document.getElementById("det-whatsapp-bottom").href = whatsappLink;
+
+            const mainImage = document.getElementById("det-main-img");
+            mainImage.src = project.images[0];
+
+            const gallery = document.getElementById("det-gallery");
+            gallery.innerHTML = "";
+
+            project.images.forEach(function(imageUrl) {
+                const image = document.createElement("img");
+                image.src = imageUrl;
+                image.alt = project.title;
+                image.onclick = function() {
+                    mainImage.src = imageUrl;
+                };
+                gallery.appendChild(image);
+            });
+
+            const detailPage = document.getElementById("project-detail-page");
+            detailPage.style.display = "block";
+            detailPage.scrollTop = 0;
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeProject() {
+            document.getElementById("project-detail-page").style.display = "none";
+            document.body.style.overflow = "auto";
+        }
+
+        document.addEventListener("keydown", function(event) {
+            if (event.key === "Escape") {
+                closeProject();
+            }
+        });
+
+        function closeMenu() {
+            document.getElementById("nav-links").classList.remove("active");
+        }
+
+        window.addEventListener("scroll", function() {
+            const scrollTop = window.scrollY;
+            const documentHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = documentHeight > 0 ? (scrollTop / documentHeight) * 100 : 0;
+            document.getElementById("scroll-progress").style.width = progress + "%";
+        });
+
+        if ("IntersectionObserver" in window) {
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            document.querySelectorAll("section").forEach(function(section) {
+                observer.observe(section);
+            });
+        }
+
+        const form = document.getElementById("contact-form");
+        const status = document.getElementById("form-status");
+        const submitButton = document.getElementById("submit-btn");
+
+        form.addEventListener("submit", async function(event) {
+            event.preventDefault();
+            submitButton.disabled = true;
+            submitButton.textContent = "Invio in corso...";
+
+            try {
+                const response = await fetch(event.target.action, {
+                    method: form.method,
+                    body: new FormData(event.target),
+                    headers: { "Accept": "application/json" }
+                });
+
+                if (response.ok) {
+                    status.className = "success";
+                    status.textContent = "✓ Richiesta inviata! Ti risponderemo al più presto.";
+                    form.reset();
+                } else {
+                    status.className = "error";
+                    status.textContent = "Errore durante l'invio. Riprova tra poco.";
+                }
+            } catch (error) {
+                status.className = "error";
+                status.textContent = "Errore di connessione. Controlla internet e riprova.";
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = "Invia Richiesta";
+            }
+        });
+    </script>
+</body>
+</html>
